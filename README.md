@@ -1,7 +1,5 @@
 # Lean 4 formalization of "Conformal Meta-learners for Predictive Inference of Individual Treatment Effects" (NeurIPS 2023)
 
-Review-revision candidate v0.32. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
-
 Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), published at NeurIPS 2023 and revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
 
 ## Advertised statements
