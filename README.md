@@ -59,3 +59,8 @@ Expected: successful exit codes, 183 Solution audit reports, no `sorryAx` in Sol
 ## Provenance and review
 
 Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer; no independent mathematical or Comparator review has yet passed. The v0.30 source was locally verified as reported by the maintainer; this extracted Challenge and metadata are new. Confirm formalizer and maintainer names in `formalization.yaml` before publication. Retain the template Apache-2.0 licence only if the maintainer agrees to release the development under it.
+
+## Submission
+
+Submit this formalization to the Palomar Registry at
+[https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
