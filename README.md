@@ -58,15 +58,9 @@ Local v0.32 verification on 11 December 2026: both modules exited successfully, 
 
 ## Provenance and review
 
-Proof development was AI-assisted in ChatGPT, including GPT 5.5, with repeated local Lean compilation by the human maintainer.
+Proof development was AI-assisted using GPT 5.5 with repeated local Lean compilation by the human maintainer.
 
-Historical verification baseline (v0.31, submitted commit `43020cd5eae98a870f1904dd9513fb7bdfdd6954`): both Challenge and Solution compiled locally; the Solution produced 183 axiom reports, with no `sorryAx` dependencies. GitHub CI Comparator and Palomar mechanical verification passed. The Palomar automated editorial review dated 2026-12-11T08:05:17Z requested changes; registration was not offered. The v0.32 revision addresses those findings. On 11 December 2026, both Challenge and Solution compiled locally (exit codes 0); all 184 Solution axiom reports listed only propext, Classical.choice and Quot.sound, with no sorryAx. Independent Comparator verification and renewed Palomar editorial review remain pending. No acceptance of the revised snapshot is claimed. The earlier fixed-size helper theorems remain in Solution as weaker auxiliary results; the advertised Theorem 1(ii) statement is now uniform in calibration size, with the threshold formula included in its conclusion.
 
 ## Licence
 
-The Lean formalization and release documentation are licensed under the Apache License, Version 2.0 (Apache-2.0), as stated in the root `LICENSE` file and `formalization.yaml`. The underlying paper is a separately licensed source; its licence is not changed by this release.
-
-## Submission
-
-Submit this formalization to the Palomar Registry at
-[https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
+The Lean formalization and release documentation are licensed under the Apache License, Version 2.0 (Apache-2.0), as stated in the root `LICENSE` file and `formalization.yaml`. 
