@@ -1,9 +1,11 @@
-# Candidate installation and checks
+# Review-revision candidate v0.32: installation and checks
 
-This is an overlay, not a standalone Lake project. Back up existing files first. Keep your locally pinned `lean-toolchain`, `lake-manifest.json`, `lakefile.toml`, `LICENSE`, and `.github` files. Confirm the maintainer details and licence in `formalization.yaml` before publishing.
+This is a review correction overlay, not a standalone Lake project. Keep the existing root LICENSE (Apache-2.0), author/maintainer metadata, pinned Lean and Mathlib dependencies, Lake files, CI and scripts. The formalization and release documentation are licensed under Apache-2.0; see LICENSE and formalization.yaml.
 
-1. Extract the zip and copy its seven files into the project root. Keep `Pointwise.lean` as a checkpoint until verification is done; do not import it into Challenge or Solution.
-2. Run `lake env lean Challenge.lean > challenge-check.log 2>&1` then `echo $?`; the deliberate `sorry` warnings are expected.
-3. Run `lake env lean Solution.lean > solution-check.log 2>&1` then `echo $?`, `grep -c 'depends on axioms:' solution-check.log`, and `grep -c sorryAx solution-check.log`. Expect 0, 183, 0 respectively.
-4. After both succeed, use Linux CI or a Linux environment to run the template Comparator verification. Inspect existing CI scripts and remove any template sentinel metadata or toy result before publication. Do not change dependencies just to make this work.
-5. Only after confirming the exact scope, authorship, licence and all verification, publish the immutable commit and submit it to https://submit.palomar-registry.org/.
+Historical verification baseline (v0.31, submitted commit `43020cd5eae98a870f1904dd9513fb7bdfdd6954`): both Challenge and Solution compiled locally; the Solution produced 183 axiom reports, with no `sorryAx` dependencies. GitHub CI Comparator and Palomar mechanical verification passed. The Palomar automated editorial review dated 2026-12-11T08:05:17Z requested changes; registration was not offered. The v0.32 revision addresses those findings. On 11 December 2026, both Challenge and Solution compiled locally (exit codes 0); all 184 Solution axiom reports listed only propext, Classical.choice and Quot.sound, with no sorryAx. Independent Comparator verification and renewed Palomar editorial review remain pending. No acceptance of the revised snapshot is claimed.
+
+1. Run the included `apply_review_fixes.py` from the repository root after confirming you authorize the Apache-2.0 release. It checks the original Lean files before replacing them and keeps backups outside the repository. It does not change the dependency pins, Comparator configuration, or root licence.
+2. Run `lake env lean Challenge.lean > challenge-check.log 2>&1` and check the exit code. The deliberate theorem holes in Challenge are expected.
+3. Run `lake env lean Solution.lean > solution-check.log 2>&1`, check exit code, and count `depends on axioms:` and `sorryAx`. Local v0.32 results: exit code 0, 184 audit reports, zero sorryAx occurrences; every audit report lists only propext, Classical.choice and Quot.sound.
+4. After both modules pass, confirm the recorded verification history and source checksums, commit the corrected files, push and verify Comparator on the new commit. Auxiliary documentation generation may still fail for runner resource reasons; disclose that separately from proof checks.
+5. Submit the new immutable commit to https://submit.palomar-registry.org/ with `comparator.json` and existing Palomar ID blank. The previous submission was not registered. Do not claim registration until it is actually offered and authorized.

@@ -4,7 +4,7 @@ public import Mathlib
 
 @[expose] public section
 
-/-! Milestone 1: pointwise proof draft, not yet compiled. Source: Alaa, Ahmad, van der Laan,
+/-! Milestone 1: pointwise proofs. Source: Alaa, Ahmad, van der Laan,
  arXiv:2308.14895v2, Table 1, Lemma A2 and Appendix A.4. -/
 namespace ConformalMeta
 
@@ -134,8 +134,7 @@ end ConformalMeta
 /-! Milestone 2: expectation-level dominance for binary treatment assignment.
 The binary assignment law is an explicit hypothesis at this stage. Its
 connection to conditional independence in Section 2.1 remains to be proved.
-Only finite (Bochner-integrable) utility expectations are considered here.
-This section is a new, locally untested proof draft. -/
+Only finite (Bochner-integrable) utility expectations are considered here. -/
 
 namespace ConformalMeta
 
@@ -239,7 +238,7 @@ end ConformalMeta
 /-! Milestone 3: derive BinaryAssignmentLaw from a Bernoulli joint measure.
 The factorization of the joint measure is the distributional assignment
 model used here. Its derivation from Mathlib conditional independence
-remains a separate proof obligation. New code is not yet compiler-tested. -/
+remains a separate proof obligation. -/
 namespace ConformalMeta
 
 open MeasureTheory Filter
@@ -349,7 +348,7 @@ The second lemma turns it into an integral identity on every event in the
 covariate sigma algebra. Together these give the rectangle identity needed
 for the Bernoulli factorization. Extending from rectangles to the full joint
 measure and discharging the explicit integrability hypotheses remain future
-proof obligations. This appended section is not yet compiler-tested. -/
+proof obligations. -/
 namespace ConformalMeta
 
 open MeasureTheory ProbabilityTheory Filter
@@ -603,7 +602,7 @@ end ConformalMeta
 #print axioms ConformalMeta.condIndep_bernoulliJoint
 
 /-! Milestone 6: assembly of the finite-expectation version of Theorem 2(ii).
-This appended section is a candidate, not yet compiler-tested. The stochastic
+The stochastic
 order defined here compares measurable increasing convex utilities whose two
 expectations are finite. Extended expectations and equivalence to the paper's
 integrated-tail definition are separate obligations. -/
@@ -4345,45 +4344,112 @@ theorem theorem1i_symmetricITE_of_iid_observations {Ω A : Type*}
     (ht.comp hT) (h0.comp hT) (h1.comp hT) hS (Measure.map u μ) (Measure.map v μ)
     hL hF α ha ha1
 
-/-- Corrected Theorem 1(ii) for IID raw observations and fixed fitted
-functions, with the MCX and finite-crossing assumptions on the score laws. -/
+/-- A threshold chosen from the two score laws, before any calibration size.
+In the non-FOSD case it is one minus the pseudo CDF at the last crossing. -/
+theorem theorem1ii_uniform_score_laws
+    (ρOracle ρPseudo : Measure ℝ) [IsProbabilityMeasure ρOracle] [IsProbabilityMeasure ρPseudo]
+    (hiO : Integrable (fun x : ℝ => x) ρOracle)
+    (hiP : Integrable (fun x : ℝ => x) ρPseudo)
+    (hmcx : FiniteIncreasingConvexLE ρOracle ρPseudo id id)
+    (hsign : FiniteSignChanges (fun q => cdf ρPseudo q - cdf ρOracle q)) :
+    ∃ αStar : ℝ, 0 < αStar ∧ αStar ≤ 1 ∧
+      (((∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧ αStar = 1) ∨
+        ((¬ ∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          ∃ v : ℝ, v = sSup {q : ℝ | cdf ρOracle q < cdf ρPseudo q} ∧
+          cdf ρPseudo v < 1 ∧ (∀ q : ℝ, v ≤ q → cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          αStar = 1 - cdf ρPseudo v)) ∧
+      ∀ n : ℕ, 0 < n → ∀ α : ℝ, 0 < α → α < αStar →
+        1 - α - Real.exp (-2 * (n : ℝ) * (αStar - α) ^ 2) ≤
+          ((ρOracle.prod (Measure.pi (fun _ : Fin n => ρPseudo)))
+            (splitCoverageEvent (Nat.ceil (((n : ℝ) + 1) * (1 - α))))).toReal := by
+  by_cases hglobal : ∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q
+  · refine ⟨1, zero_lt_one, le_rfl, Or.inl ⟨hglobal, rfl⟩, ?_⟩
+    intro n hn α hα0 hα1
+    have hF : ∀ q : ℝ, ρPseudo (Set.Iic q) ≤ ρOracle (Set.Iic q) := by
+      intro q
+      rw [← ofReal_cdf ρPseudo q, ← ofReal_cdf ρOracle q]
+      exact ENNReal.ofReal_le_ofReal (hglobal q)
+    have hc := theorem1i_iid_scores n ρOracle ρPseudo α (le_of_lt hα0) hα1 hF
+    linarith [Real.exp_pos (-2 * (n : ℝ) * (1 - α) ^ 2)]
+  · obtain ⟨v, hvSup, hv, hlocal⟩ :=
+      (cdf_last_crossing_of_mcx ρOracle ρPseudo hiO hiP hmcx hsign).resolve_left hglobal
+    have he : cdf ρPseudo v = (ρPseudo (Set.Iic v)).toReal := cdf_eq_real ρPseudo v
+    have hF : ∀ q : ℝ, v ≤ q → ρPseudo (Set.Iic q) ≤ ρOracle (Set.Iic q) := by
+      intro q hq
+      rw [← ofReal_cdf ρPseudo q, ← ofReal_cdf ρOracle q]
+      exact ENNReal.ofReal_le_ofReal (hlocal q hq)
+    refine ⟨1 - (ρPseudo (Set.Iic v)).toReal, ?_, ?_, ?_, ?_⟩
+    · linarith
+    · linarith [ENNReal.toReal_nonneg (a := ρPseudo (Set.Iic v))]
+    · exact Or.inr ⟨hglobal, v, hvSup, hv, hlocal, by rw [he]⟩
+    · intro n hn α hα0 hαstar
+      have hα1 : α < 1 := by
+        have hnon := ENNReal.toReal_nonneg (a := ρPseudo (Set.Iic v))
+        linarith
+      exact theorem1ii_iid_scores_of_local_fosd n hn ρOracle ρPseudo v α
+        (le_of_lt hα0) hα1 hαstar hF
+
+/-- Corrected Theorem 1(ii) for IID raw observations and fixed fitted functions.
+The score laws determine a single positive threshold before the calibration
+size or sampling maps are chosen. The last-crossing formula is part of the
+conclusion (with a separate globally FOSD-ordered case). -/
 theorem theorem1ii_symmetricITE_of_iid_observations {Ω A : Type*}
-    [MeasurableSpace Ω] [MeasurableSpace A] {n : ℕ}
+    [MeasurableSpace Ω] [MeasurableSpace A]
     (P : Measure Ω) [IsProbabilityMeasure P] (μ : Measure A) [IsProbabilityMeasure μ]
-    (T : Ω → A) (C : Ω → Fin n → A) (t y0 y1 v : A → ℝ)
-    (hT : Measurable T) (hC : Measurable C)
+    (t y0 y1 v : A → ℝ)
     (ht : Measurable t) (h0 : Measurable y0) (h1 : Measurable y1) (hv : Measurable v)
-    (hSep : IndepFun T C P)
-    (hInd : iIndepFun (fun (i : Fin n) ω => C ω i) P)
-    (hTLaw : Measure.map T P = μ)
-    (hCLaw : ∀ i : Fin n, Measure.map (fun ω => C ω i) P = μ)
-    (hn : 0 < n)
     (hiO : Integrable (fun x : ℝ => x) (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ))
     (hiP : Integrable (fun x : ℝ => x) (Measure.map v μ))
     (hmcx : FiniteIncreasingConvexLE (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ)
       (Measure.map v μ) id id)
     (hsign : FiniteSignChanges (fun q => cdf (Measure.map v μ) q -
       cdf (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ) q)) :
-    ∃ αStar : ℝ, 0 < αStar ∧ αStar ≤ 1 ∧ ∀ α : ℝ, 0 < α → α < αStar →
-      1 - α - Real.exp (-2 * (n : ℝ) * (αStar - α) ^ 2) ≤
-        (P {ω | ite (y0 (T ω)) (y1 (T ω)) ∈ symmetricPredictionSet (t (T ω))
-          (empiricalOrder Finset.univ (fun i => v (C ω i))
-            (Nat.ceil (((n : ℝ)+1)*(1-α))))}).toReal := by
+    let ρOracle := Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ
+    let ρPseudo := Measure.map v μ
+    ∃ αStar : ℝ, 0 < αStar ∧ αStar ≤ 1 ∧
+      (((∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧ αStar = 1) ∨
+        ((¬ ∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          ∃ b : ℝ, b = sSup {q : ℝ | cdf ρOracle q < cdf ρPseudo q} ∧
+          cdf ρPseudo b < 1 ∧ (∀ q : ℝ, b ≤ q → cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          αStar = 1 - cdf ρPseudo b)) ∧
+      ∀ (n : ℕ), 0 < n → ∀ (T : Ω → A) (C : Ω → Fin n → A),
+        Measurable T → Measurable C → IndepFun T C P →
+        iIndepFun (fun (i : Fin n) ω => C ω i) P →
+        Measure.map T P = μ →
+        (∀ i : Fin n, Measure.map (fun ω => C ω i) P = μ) →
+        ∀ α : ℝ, 0 < α → α < αStar →
+          1 - α - Real.exp (-2 * (n : ℝ) * (αStar - α) ^ 2) ≤
+            (P {ω | ite (y0 (T ω)) (y1 (T ω)) ∈ symmetricPredictionSet (t (T ω))
+              (empiricalOrder Finset.univ (fun i => v (C ω i))
+                (Nat.ceil (((n : ℝ)+1)*(1-α))))}).toReal := by
   let u : A → ℝ := fun a => |t a - ite (y0 a) (y1 a)|
   have hu : Measurable u := (ht.sub (h1.sub h0)).abs
   letI : IsProbabilityMeasure (Measure.map u μ) := ⟨by
     rw [Measure.map_apply hu MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   letI : IsProbabilityMeasure (Measure.map v μ) := ⟨by
     rw [Measure.map_apply hv MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
+  obtain ⟨a, ha, ha1, hcross, hall⟩ := theorem1ii_uniform_score_laws
+    (Measure.map u μ) (Measure.map v μ) hiO hiP hmcx hsign
+  refine ⟨a, ha, ha1, hcross, ?_⟩
+  intro n hn T C hT hC hSep hInd hTLaw hCLaw α hα hαa
   have hS : Measurable (fun ω i => v (C ω i)) := by
     apply measurable_pi_lambda
     intro i
     exact hv.comp ((measurable_pi_apply i).comp hC)
   have hL := iid_observations_split_score_law P μ T C u v hT hC hu hv
     hSep hInd hTLaw hCLaw
-  exact theorem1ii_symmetricITE P (t ∘ T) (y0 ∘ T) (y1 ∘ T) _
-    (ht.comp hT) (h0.comp hT) (h1.comp hT) hS (Measure.map u μ) (Measure.map v μ)
-    hL hn hiO hiP hmcx hsign
+  let k := Nat.ceil (((n : ℝ)+1)*(1-α))
+  have hk : 0 < k := Nat.ceil_pos.mpr (mul_pos (by positivity) (sub_pos.mpr (hαa.trans_le ha1)))
+  change 1 - α - Real.exp (-2 * (n : ℝ) * (a - α)^2) ≤
+    (P {ω | ite ((y0 ∘ T) ω) ((y1 ∘ T) ω) ∈ symmetricPredictionSet ((t ∘ T) ω)
+      (empiricalOrder Finset.univ (fun i => v (C ω i)) k)}).toReal
+  rw [(symmetricITE_coverage_transport P (t ∘ T) (y0 ∘ T) (y1 ∘ T) _
+    (ht.comp hT) (h0.comp hT) (h1.comp hT) hS k hk).2]
+  change 1 - α - Real.exp (-2 * (n : ℝ) * (a - α)^2) ≤
+    ((Measure.map (fun ω => (u (T ω), fun i => v (C ω i))) P)
+      (splitCoverageEvent k)).toReal
+  rw [hL]
+  exact hall n hn α hα hαa
 
 end ConformalMeta
 
@@ -4391,6 +4457,7 @@ end ConformalMeta
 #print axioms ConformalMeta.independent_split_score_law
 #print axioms ConformalMeta.iid_observations_split_score_law
 #print axioms ConformalMeta.theorem1i_symmetricITE_of_iid_observations
+#print axioms ConformalMeta.theorem1ii_uniform_score_laws
 #print axioms ConformalMeta.theorem1ii_symmetricITE_of_iid_observations
 
 namespace ConformalMeta
@@ -4734,14 +4801,22 @@ assigned treatment. -/
 def factualOutcome (y0 y1 : ℝ) (w : Bool) : ℝ :=
   if w = true then y1 else y0
 
-/-- IPW scores can be evaluated using only treatment and factual outcome. -/
+/-- Algebraic observability identity for Lean's totalized IPW formula.
+For interpretation as an ordinary IPW score, require a propensity in [0,1]
+and a nonzero selected denominator: p ≠ 0 if treated, 1 - p ≠ 0 if control.
+Strict positivity 0 < p < 1 suffices for both branches. At a zero selected
+denominator the inverse-weighted term is zero in Lean, not a defined IPW score. -/
 theorem ipw_score_observed (p t y0 y1 : ℝ) (w : Bool) :
     (if w = true then |t - ipwT p y1| else |t - ipwC p y0|) =
       |t - (if w = true then ipwT p (factualOutcome y0 y1 w)
         else ipwC p (factualOutcome y0 y1 w))| := by
   cases w <;> rfl
 
-/-- DR scores can likewise be evaluated without a counterfactual outcome. -/
+/-- Algebraic observability identity for Lean's totalized DR formula.
+Interpretation as an ordinary DR score requires a propensity in [0,1] and
+a nonzero selected denominator (strict positivity suffices). At a zero
+selected denominator Lean returns the fitted contrast m1 - m0 for the
+pseudo-outcome; the ordinary inverse-weighted score is undefined there. -/
 theorem dr_score_observed (p t y0 y1 m0 m1 : ℝ) (w : Bool) :
     (if w = true then |t - drT p y1 m0 m1| else |t - drC p y0 m0 m1|) =
       |t - (if w = true then drT p (factualOutcome y0 y1 w) m0 m1

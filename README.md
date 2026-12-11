@@ -1,6 +1,6 @@
 # Conformal meta-learners — Lean 4
 
-Submission candidate v0.31. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
+Review-revision candidate v0.32. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
 
 Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
 
@@ -9,7 +9,7 @@ Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners f
 The independently stated Challenge contains 30 theorem declarations and 37 definitions selected from the verified development. The following statements are compared by `comparator.json`:
 
 - `theorem1i_symmetricITE_of_iid_observations`: FOSD implies nominal marginal ITE coverage for independent test and jointly independent calibration observations, with fixed fitted functions.
-- `theorem1ii_symmetricITE_of_iid_observations`: Finite-first-moment MCX and finite strict CDF sign changes imply an existential positive level with exponential finite-sample slack. The last-crossing characterization is separately proved.
+- `theorem1ii_symmetricITE_of_iid_observations`: Finite-first-moment MCX and finite strict CDF sign changes give a single positive score-law threshold, chosen before every positive calibration size and sampling map, with exponential finite-sample slack. The conclusion identifies the threshold as one minus the pseudo-score CDF at the last crossing (one in the globally FOSD-ordered case).
 - `theorem2i_x_not_dominate`: Explicit randomized constant-outcome X-learner model refuting universal pseudo-score dominance in all three orders.
 - `theorem2i_oracle_not_dominate`: A second such model refutes universal dominance in the other direction.
 - `xFairLaw_propensity`: The treatment law in those models assigns probability one half to treatment.
@@ -36,8 +36,8 @@ The independently stated Challenge contains 30 theorem declarations and 37 defin
 - `lemmaA3_mcx_equal_law_obstruction`: Equal point masses satisfy MCX but cannot start a sequence with strict negative-to-positive CDF crossings at every step; not a proof of a corrected characterization.
 - `trainingCoverage_lower_bound`: A conditional lower bound averaged over an independent training law gives a marginal lower bound for measurable events.
 - `trainingCoverage_asymptotic_lower_bound`: Almost-everywhere eventual conditional lower bounds yield the analogous integrated asymptotic bound.
-- `ipw_score_observed`: IPW absolute residual is a function of treatment and factual outcome.
-- `dr_score_observed`: DR absolute residual is likewise observable given fitted quantities.
+- `ipw_score_observed`: Algebraic observability identity for Lean’s totalized IPW formula. Ordinary IPW interpretation requires a propensity in [0,1] and a nonzero denominator on the selected treatment branch.
+- `dr_score_observed`: Algebraic observability identity for Lean’s totalized DR formula. Ordinary DR interpretation requires a propensity in [0,1] and a nonzero selected denominator.
 
 ## Known limitations
 
@@ -54,11 +54,17 @@ grep 'sorryAx' solution-check.log
 lake env lean Challenge.lean > challenge-check.log 2>&1
 ```
 
-Expected: successful exit codes, 183 Solution audit reports, no `sorryAx` in Solution, and deliberate sorry warnings in Challenge. Solution SHA256: `7e13e5575d7fbdfeb6ad10948be990c084415debc3f9a6bc111fbd604edb7d13`. On Linux with the required bundled kernels and bubblewrap, run `bash scripts/verify-comparator.sh`. macOS cannot ordinarily run this Linux sandbox directly; use the template's Linux CI or a Linux environment. Do not interpret local Lean checking as Comparator acceptance.
+Local v0.32 verification on 11 December 2026: both modules exited successfully, 184 Solution audit reports listed only the three standard Lean axioms, no `sorryAx` in Solution, and deliberate sorry warnings are expected in Challenge. Challenge SHA256: `0cb635ea7a32e3710c3f5a4902a5b6ac3ec6fb3b610f89d279806603eeba3cb0`. Solution SHA256: `e04f95e0fda532b3a654c3ec5054e659ffa4795d6ba4caacd95309d8178add14`. On Linux with the required bundled kernels and bubblewrap, run `bash scripts/verify-comparator.sh`. macOS cannot ordinarily run this Linux sandbox directly; use the template's Linux CI or a Linux environment. Do not interpret local Lean checking as Comparator acceptance.
 
 ## Provenance and review
 
-Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer; no independent mathematical or Comparator review has yet passed. The v0.30 source was locally verified as reported by the maintainer; this extracted Challenge and metadata are new. Confirm formalizer and maintainer names in `formalization.yaml` before publication. Retain the template Apache-2.0 licence only if the maintainer agrees to release the development under it.
+Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer.
+
+Historical verification baseline (v0.31, submitted commit `43020cd5eae98a870f1904dd9513fb7bdfdd6954`): both Challenge and Solution compiled locally; the Solution produced 183 axiom reports, with no `sorryAx` dependencies. GitHub CI Comparator and Palomar mechanical verification passed. The Palomar automated editorial review dated 2026-12-11T08:05:17Z requested changes; registration was not offered. The v0.32 revision addresses those findings. On 11 December 2026, both Challenge and Solution compiled locally (exit codes 0); all 184 Solution axiom reports listed only propext, Classical.choice and Quot.sound, with no sorryAx. Independent Comparator verification and renewed Palomar editorial review remain pending. No acceptance of the revised snapshot is claimed. The earlier fixed-size helper theorems remain in Solution as weaker auxiliary results; the advertised Theorem 1(ii) statement is now uniform in calibration size, with the threshold formula included in its conclusion.
+
+## Licence
+
+The Lean formalization and release documentation are licensed under the Apache License, Version 2.0 (Apache-2.0), as stated in the root `LICENSE` file and `formalization.yaml`. The underlying paper is a separately licensed source; its licence is not changed by this release.
 
 ## Submission
 

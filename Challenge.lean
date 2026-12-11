@@ -535,30 +535,39 @@ theorem theorem1i_symmetricITE_of_iid_observations {Ω A : Type*}
         (Nat.ceil (((n : ℝ)+1)*(1-α))))}).toReal := by
   sorry
 
-/-- Corrected Theorem 1(ii) for IID raw observations and fixed fitted
-functions, with the MCX and finite-crossing assumptions on the score laws. -/
+/-- Corrected Theorem 1(ii) for IID raw observations and fixed fitted functions.
+The score laws determine a single positive threshold before the calibration
+size or sampling maps are chosen. The last-crossing formula is part of the
+conclusion (with a separate globally FOSD-ordered case). -/
 theorem theorem1ii_symmetricITE_of_iid_observations {Ω A : Type*}
-    [MeasurableSpace Ω] [MeasurableSpace A] {n : ℕ}
+    [MeasurableSpace Ω] [MeasurableSpace A]
     (P : Measure Ω) [IsProbabilityMeasure P] (μ : Measure A) [IsProbabilityMeasure μ]
-    (T : Ω → A) (C : Ω → Fin n → A) (t y0 y1 v : A → ℝ)
-    (hT : Measurable T) (hC : Measurable C)
+    (t y0 y1 v : A → ℝ)
     (ht : Measurable t) (h0 : Measurable y0) (h1 : Measurable y1) (hv : Measurable v)
-    (hSep : IndepFun T C P)
-    (hInd : iIndepFun (fun (i : Fin n) ω => C ω i) P)
-    (hTLaw : Measure.map T P = μ)
-    (hCLaw : ∀ i : Fin n, Measure.map (fun ω => C ω i) P = μ)
-    (hn : 0 < n)
     (hiO : Integrable (fun x : ℝ => x) (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ))
     (hiP : Integrable (fun x : ℝ => x) (Measure.map v μ))
     (hmcx : FiniteIncreasingConvexLE (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ)
       (Measure.map v μ) id id)
     (hsign : FiniteSignChanges (fun q => cdf (Measure.map v μ) q -
       cdf (Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ) q)) :
-    ∃ αStar : ℝ, 0 < αStar ∧ αStar ≤ 1 ∧ ∀ α : ℝ, 0 < α → α < αStar →
-      1 - α - Real.exp (-2 * (n : ℝ) * (αStar - α) ^ 2) ≤
-        (P {ω | ite (y0 (T ω)) (y1 (T ω)) ∈ symmetricPredictionSet (t (T ω))
-          (empiricalOrder Finset.univ (fun i => v (C ω i))
-            (Nat.ceil (((n : ℝ)+1)*(1-α))))}).toReal := by
+    let ρOracle := Measure.map (fun a => |t a - ite (y0 a) (y1 a)|) μ
+    let ρPseudo := Measure.map v μ
+    ∃ αStar : ℝ, 0 < αStar ∧ αStar ≤ 1 ∧
+      (((∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧ αStar = 1) ∨
+        ((¬ ∀ q : ℝ, cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          ∃ b : ℝ, b = sSup {q : ℝ | cdf ρOracle q < cdf ρPseudo q} ∧
+          cdf ρPseudo b < 1 ∧ (∀ q : ℝ, b ≤ q → cdf ρPseudo q ≤ cdf ρOracle q) ∧
+          αStar = 1 - cdf ρPseudo b)) ∧
+      ∀ (n : ℕ), 0 < n → ∀ (T : Ω → A) (C : Ω → Fin n → A),
+        Measurable T → Measurable C → IndepFun T C P →
+        iIndepFun (fun (i : Fin n) ω => C ω i) P →
+        Measure.map T P = μ →
+        (∀ i : Fin n, Measure.map (fun ω => C ω i) P = μ) →
+        ∀ α : ℝ, 0 < α → α < αStar →
+          1 - α - Real.exp (-2 * (n : ℝ) * (αStar - α) ^ 2) ≤
+            (P {ω | ite (y0 (T ω)) (y1 (T ω)) ∈ symmetricPredictionSet (t (T ω))
+              (empiricalOrder Finset.univ (fun i => v (C ω i))
+                (Nat.ceil (((n : ℝ)+1)*(1-α))))}).toReal := by
   sorry
 
 end ConformalMeta
@@ -637,14 +646,22 @@ assigned treatment. -/
 def factualOutcome (y0 y1 : ℝ) (w : Bool) : ℝ :=
   if w = true then y1 else y0
 
-/-- IPW scores can be evaluated using only treatment and factual outcome. -/
+/-- Algebraic observability identity for Lean's totalized IPW formula.
+For interpretation as an ordinary IPW score, require a propensity in [0,1]
+and a nonzero selected denominator: p ≠ 0 if treated, 1 - p ≠ 0 if control.
+Strict positivity 0 < p < 1 suffices for both branches. At a zero selected
+denominator the inverse-weighted term is zero in Lean, not a defined IPW score. -/
 theorem ipw_score_observed (p t y0 y1 : ℝ) (w : Bool) :
     (if w = true then |t - ipwT p y1| else |t - ipwC p y0|) =
       |t - (if w = true then ipwT p (factualOutcome y0 y1 w)
         else ipwC p (factualOutcome y0 y1 w))| := by
   sorry
 
-/-- DR scores can likewise be evaluated without a counterfactual outcome. -/
+/-- Algebraic observability identity for Lean's totalized DR formula.
+Interpretation as an ordinary DR score requires a propensity in [0,1] and
+a nonzero selected denominator (strict positivity suffices). At a zero
+selected denominator Lean returns the fitted contrast m1 - m0 for the
+pseudo-outcome; the ordinary inverse-weighted score is undefined there. -/
 theorem dr_score_observed (p t y0 y1 m0 m1 : ℝ) (w : Bool) :
     (if w = true then |t - drT p y1 m0 m1| else |t - drC p y0 m0 m1|) =
       |t - (if w = true then drT p (factualOutcome y0 y1 w) m0 m1

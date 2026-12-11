@@ -56,9 +56,9 @@ automation:
 fidelity:
   divergences: "See README and SCOPE-AUDIT: explicit integrability hypotheses, fixed fitted functions, separate training averaging, separate causal and score-law examples, strict Lemma A3 boundary obstruction rather than full characterization, no experiments."
 review:
-  status: "self-assessed; independent review pending"
+  status: "self-assessed; revised snapshot pending independent review"
   reviewers: ["none"]
-  notes: "Local v0.30 audit reported success; challenge and Solution compiled successfully, while independent Comparator verification remains pending."
+  notes: "Prior v0.31: local Challenge and Solution compiled; 183 clean Solution axiom reports; CI Comparator and Palomar mechanical verification passed. Palomar editorial review (codex:gpt-6.2-sol) 2026-12-11T08:05:17Z requested changes; no registration. v0.32 addresses the findings; on 2026-12-11 local Challenge and Solution compilation passed (exit codes 0), with 184 Solution axiom reports listing only propext, Classical.choice and Quot.sound and no sorryAx. Independent Comparator and renewed Palomar editorial verification remain pending."
 alignment:
   namespace: "ConformalMeta"
   statements:
@@ -71,7 +71,7 @@ alignment:
       lean: "ConformalMeta.theorem1ii_symmetricITE_of_iid_observations"
       module: "Solution"
       status: "adapted"
-      note: "Finite-first-moment MCX and finite strict CDF sign changes imply an existential positive level with exponential finite-sample slack. The last-crossing characterization is separately proved."
+      note: "Finite-first-moment MCX and finite strict CDF sign changes give a single positive score-law threshold, chosen before every positive calibration size and sampling map, with exponential finite-sample slack. The conclusion identifies the threshold as one minus the pseudo-score CDF at the last crossing (one in the globally FOSD-ordered case)."
     - source: "theorem2i_x_not_dominate"
       lean: "ConformalMeta.theorem2i_x_not_dominate"
       module: "Solution"
@@ -206,10 +206,10 @@ alignment:
       lean: "ConformalMeta.ipw_score_observed"
       module: "Solution"
       status: "adapted"
-      note: "IPW absolute residual is a function of treatment and factual outcome."
+      note: "Algebraic observability identity for Lean’s totalized IPW formula. Ordinary IPW interpretation requires a propensity in [0,1] and a nonzero denominator on the selected treatment branch."
     - source: "dr_score_observed"
       lean: "ConformalMeta.dr_score_observed"
       module: "Solution"
       status: "adapted"
-      note: "DR absolute residual is likewise observable given fitted quantities."
+      note: "Algebraic observability identity for Lean’s totalized DR formula. Ordinary DR interpretation requires a propensity in [0,1] and a nonzero selected denominator."
 acknowledgements: "Lean, Mathlib, PalomarTemplate, and OpenAI ChatGPT."
