@@ -1,200 +1,61 @@
-# PalomarTemplate
+# Conformal meta-learners — Lean 4
 
-[![CI](https://github.com/PalomarRegistry/PalomarTemplate/actions/workflows/ci.yml/badge.svg)](https://github.com/PalomarRegistry/PalomarTemplate/actions/workflows/ci.yml)
+Submission candidate v0.31. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
 
-A best-practice starting point for a
-[Palomar](https://palomar-registry.org/) submission. Use this as a
-GitHub template, replace the toy theorem and all `TEMPLATE` metadata, and keep
-the separation between the human-auditable statement and the proof.
+Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
 
-## Repository map
+## Advertised statements
 
-- `Challenge.lean` is the small statement surface a reader audits.
-- `Solution.lean` connects the same declaration to the completed proof.
-- `PalomarTemplate/` contains the full proof development.
-- `comparator.json` tells `lake comparator` which declarations must match.
-- `formalization.yaml` records the public result description, provenance,
-  authorship, automation, fidelity, and review information.
-- `LICENSE` contains the Apache License 2.0 terms declared by
-  `project.license`.
-- `docbuild/` is the recommended nested doc-gen4 project.
-- `scripts/verify-comparator.sh` runs the `lake comparator` that ships in
-  this project's own toolchain over the checked-in `comparator.json`,
-  registering the toolchain's bundled independent kernels (NanoDa and con-ron)
-  exactly as Palomar does; the optional `enable_nanoda` field is ignored, and
-  `external_kernels` is not a submitter field.
+The independently stated Challenge contains 30 theorem declarations and 37 definitions selected from the verified development. The following statements are compared by `comparator.json`:
 
-The root uses `lakefile.toml`, a supported Lean toolchain (Palomar requires
-`leanprover/lean4:v4.35.0-rc2` or later, which is where `lake comparator`
-appears), and committed Lake manifests. Everything that judges a submission
-comes from `lean-toolchain`; there is no separate verifier pin to keep in step
-with it. GitHub Actions builds the Lean project with `lean-action`, generates
-API documentation with doc-gen4, and independently checks the advertised
-statement with `lake comparator`. Actions are pinned to immutable commits.
+- `theorem1i_symmetricITE_of_iid_observations`: FOSD implies nominal marginal ITE coverage for independent test and jointly independent calibration observations, with fixed fitted functions.
+- `theorem1ii_symmetricITE_of_iid_observations`: Finite-first-moment MCX and finite strict CDF sign changes imply an existential positive level with exponential finite-sample slack. The last-crossing characterization is separately proved.
+- `theorem2i_x_not_dominate`: Explicit randomized constant-outcome X-learner model refuting universal pseudo-score dominance in all three orders.
+- `theorem2i_oracle_not_dominate`: A second such model refutes universal dominance in the other direction.
+- `xFairLaw_propensity`: The treatment law in those models assigns probability one half to treatment.
+- `theorem2ii_raw_score_laws`: Known propensity, positivity and conditional independence imply finite-utility MCX for IPW and DR score pushforwards.
+- `theorem2ii_extended`: Extended nonnegative utility comparison for IPW and DR under the same causal assumptions.
+- `theorem2ii_shifted_tail`: Integrated upper-tail comparison at nonnegative thresholds for IPW and DR.
+- `theorem3_symmetricITE_of_iid_observations`: Eventual epsilon formulation of the asymptotic superquantile ITE coverage bound, with both first moments finite and continuous pseudo-score CDF; pairwise independent calibration and independent test vector.
+- `lemmaA1_fosd`: FOSD survives averaging over conditional Markov kernels.
+- `lemmaA1_sosd`: Finite increasing-concave utility order survives kernel averaging.
+- `lemmaA1_mcx`: Finite increasing-convex utility order survives kernel averaging.
+- `lemmaA2_finite`: Bernoulli mixture absolute-score comparison for finite utilities.
+- `lemmaA2_extended`: The same comparison with extended shifted utility expectations.
+- `cdf_last_crossing_of_mcx`: Finite-moment MCX with finite strict sign changes yields global CDF order or a finite last crossing with pseudo CDF below one.
+- `signed_score_sosd_of_mix`: Signed-score increasing-concave comparison under a propensity-weighted branch identity.
+- `quantileScore_mcx_of_mix`: Quantile-score increasing-convex comparison under the analogous mixture identity.
+- `quantileScore_le_iff`: A finite quantile score bound is equivalent to membership in the expanded interval.
+- `a5_dr_branch_scores`: Algebraic DR and oracle scores for the exact-fit example.
+- `a5_exact_last_crossing`: Exact last CDF crossing for the specified atomic laws.
+- `a5_asymptotic_undercoverage`: For p/2 < alpha < p, integrated conditional coverage converges to 1-p, below nominal, for IID pseudo scores with the specified law.
+- `a5_arbitrarily_small_alphaStar`: The candidate threshold p/2 can be arbitrarily small.
+- `a5_nominal_gap`: Each alpha in (0,1/3) admits a parameter with strict nominal coverage shortfall.
+- `original_sosd_x_countermodel`: The randomized X example meets the removed increasing-concave comparison.
+- `original_sosd_no_uniform_alphaStar`: There is no uniform positive level with nominal coverage for all positive calibration sizes in that example.
+- `lemmaA3_mcx_equal_law_obstruction`: Equal point masses satisfy MCX but cannot start a sequence with strict negative-to-positive CDF crossings at every step; not a proof of a corrected characterization.
+- `trainingCoverage_lower_bound`: A conditional lower bound averaged over an independent training law gives a marginal lower bound for measurable events.
+- `trainingCoverage_asymptotic_lower_bound`: Almost-everywhere eventual conditional lower bounds yield the analogous integrated asymptotic bound.
+- `ipw_score_observed`: IPW absolute residual is a function of treatment and factual outcome.
+- `dr_score_observed`: DR absolute residual is likewise observable given fitted quantities.
 
-## Start a real project
+## Known limitations
 
-1. Click **Use this template** on GitHub and clone the new repository.
-2. Rename `PalomarTemplate` in the Lake package, module directory, namespace,
-   Comparator declaration, and metadata.
-3. Replace the example library, `Challenge.lean`, and `Solution.lean`.
-   Keep `Challenge.lean` as the small statement-only surface, with one `sorry`
-   for each advertised declaration; put the proofs in `Solution.lean`, where
-   Comparator checks them against those statements. The proof-status counts in
-   `formalization.yaml` exclude the deliberate Challenge `sorry`s.
-4. Replace every `TEMPLATE` value in `formalization.yaml`. Values that might
-   otherwise look like plausible defaults—including repository role,
-   classifications, proof counts, automation method, and review status—are
-   deliberately invalid until you choose them. Replace a placeholder list with
-   an empty list only where its adjacent comment permits that; lists described
-   as required must remain nonempty.
-   Write `project.description` as the concise public registry abstract for the
-   formalization as a whole. It should let a mathematical reader identify the
-   subject and principal result families; it is not an inventory of Comparator
-   declarations, and the README and Challenge documentation can carry the
-   fuller account. `status.main_results` is optional: add it only when a short
-   curated project-level list is useful, not to mirror Comparator declarations.
-   The `sources` list must remain nonempty. Every source relationship must be
-   exactly `formalizes`, `adapts`, `independently-proves`, `background`, or
-   `other`. Choose one result origin: for a result first presented by the
-   formalization, include a descriptive source with `type: original-proof` and
-   `relationship: other`; every additional source must use `background` or
-   `other`. Otherwise, omit `type: original-proof`, and give at least one cited
-   mathematical source a `formalizes`, `adapts`, or `independently-proves`
-   relationship. A new proof of a known published result is source-based and
-   uses `independently-proves`, not `original-proof`.
+See [SCOPE-AUDIT.md](SCOPE-AUDIT.md). The paper conditions on the training sets; the coverage statements use fixed measurable fitted functions, and generic training averaging is established separately. We do not claim a full formalization of arbitrary training algorithms or their joint measurability. Theorem 1(ii) and Theorem 3 explicitly require both score laws to have finite first moments; the latter is an explicit extra hypothesis compared with the paper's stated pseudo-score moment assumption. The finite utility and extended nonnegative utility formulations are not claimed equivalent in all generality. Theorem 2(i) and A.5 use separate concrete score laws, not a single assembled causal model interface. The strict Lemma A3 characterization is not proved; only its boundary obstruction is established. The A.4 score extensions are generic mixture results rather than end-to-end fitted-model theorems. Numerical experiments and all external stochastic-order characterization theorems are outside scope.
 
-   Every source needs a title and relationship. Its `type`, authors,
-   contributors, identifier, location, licence, and endorsement may be removed
-   when genuinely inapplicable. Use authors only for bibliographic authorship;
-   use contributors with a name and free-form role for credits such as editors
-   and problem proposers. A retained type is a concise free-text description
-   such as `article`, `paper`, `book`, `formalization`, `web post`,
-   `folklore`, or `conversation`. The exact value `original-proof` is
-   reserved for the result-origin declaration above. Set
-   `repository.role` to `substantive-development` and omit
-   `substantive_formalization`, or set it to `thin-wrapper` and provide the
-   underlying `owner/repository` or `https://github.com/owner/repository` URL
-   plus its full 40-character lowercase commit SHA. Remove
-   `related_formalizations` or set it to `[]` when none are known.
-   Keep the repository's Apache-2.0 `LICENSE` file and the matching
-   `project.license: "Apache-2.0"` metadata. This starter template supports
-   only that root licence. If the project deliberately uses another root
-   licence permitted by Palomar policy, use another starting point or own and
-   maintain the project's licence-validation CI contract. Cited sources and
-   dependencies retain their own licences.
-5. Update and commit dependency pins:
+## Reproduction
 
-   Before fetching and building the dependency closure, budget several GiB of
-   free space. After the root cache fetch and build, a clean local checkout of
-   the template's pinned manifest occupied about 7.7 GiB across about 123,000
-   files under `.lake/` when last measured, on Lean v4.32.0. The documentation
-   build adds doc-gen4 and its dependency closure under the shared
-   `.lake/packages/` plus generated output under `docbuild/.lake/`. The
-   precise footprint changes with the filesystem, cache contents, and any
-   dependency updates. Both `.lake/` directories are generated and must not be
-   committed.
+Use the existing PalomarTemplate project and its pinned Lean v4.35.0-rc2 and mathlib manifest; do not update dependencies. Copy the candidate files into the project root, keeping the existing licence, Lake files and scripts.
 
-   ```text
-   lake update
-   (cd docbuild && MATHLIB_NO_CACHE_ON_UPDATE=1 lake update)
-   ```
+```sh
+lake env lean Solution.lean > solution-check.log 2>&1
+grep -c 'depends on axioms:' solution-check.log
+grep 'sorryAx' solution-check.log
+lake env lean Challenge.lean > challenge-check.log 2>&1
+```
 
-6. Run the project checks before submitting:
+Expected: successful exit codes, 183 Solution audit reports, no `sorryAx` in Solution, and deliberate sorry warnings in Challenge. Solution SHA256: `7e13e5575d7fbdfeb6ad10948be990c084415debc3f9a6bc111fbd604edb7d13`. On Linux with the required bundled kernels and bubblewrap, run `bash scripts/verify-comparator.sh`. macOS cannot ordinarily run this Linux sandbox directly; use the template's Linux CI or a Linux environment. Do not interpret local Lean checking as Comparator acceptance.
 
-   ```text
-   lake exe cache get
-   lake build
-   (cd docbuild && lake build PalomarTemplate:docs)
-   ruby scripts/validate-formalization.rb
-   ./scripts/verify-comparator.sh
-   ```
+## Provenance and review
 
-   The metadata command parses the YAML, requires the Apache-2.0 root-licence
-   declaration, and reports the path of every retained template sentinel. CI
-   also detects the checked-in `LICENSE` file independently and runs an
-   explicit `--expect-template` check only in the canonical
-   `PalomarRegistry/PalomarTemplate` repository, proving that the shipped toy
-   metadata still has exactly the intended sentinel surface. Pull requests
-   from contribution forks run in that upstream repository context. Every
-   other repository—including standalone forks and repositories made with
-   **Use this template**—runs the ordinary command and requires every sentinel
-   to be replaced. CI also runs the corresponding build, documentation, cache,
-   and `lake comparator` checks. Run the final command from the repository
-   root. The full check set requires Linux, Git, Ruby, Python 3, and
-   `bwrap` (bubblewrap), which `lake comparator` uses to sandbox the build it
-   judges.
-
-   The pinned `lean-action` likewise runs `lake exe cache get` in CI and caches
-   `.lake/`. A successful canonical starter run deliberately includes the
-   statement-surface `sorry` warning and demonstrates the wiring, not submission
-   completeness.
-
-7. Read the current
-   [Palomar submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
-   commit the final snapshot, and
-   [open the submission form](https://submit.palomar-registry.org/)
-   with the full 40-character commit SHA.
-
-   Submit only if you are a responsible author or maintainer of the substantive
-   formalization, or have approval from one. For a thin wrapper, answer about
-   the underlying formalization rather than the wrapper; the form records that
-   relationship and allows optional evidence.
-
-## Important boundaries
-
-This repository is structurally valid but its toy theorem does **not** meet
-Palomar's editorial floor. A green build or Comparator check establishes only
-that Lean accepts the project and that the recorded solution proves the recorded
-statement using the permitted axioms. It does not establish mathematical
-significance, fidelity to a source, novelty, or peer review.
-
-Keep `Challenge.lean` ordinary and readable. Definitions needed by the statement
-must have precise mathematical meanings and docstrings. Its transitive imports
-must resolve to Lean core, Mathlib, Tau Ceti, or CSLib; a Tau Ceti or CSLib
-import enlarges the trust surface and is prominently flagged. Dependencies used
-only by the proof may be arbitrary pinned Git dependencies.
-The root licence covers this repository snapshot only; cited papers, reused
-formalizations, and dependencies retain their own licences.
-
-Questions are welcome in the
-[Palomar channel on the Lean Zulip](https://leanprover.zulipchat.com/#narrow/channel/621638-Palomar).
-
-## Module system and file sizes
-
-Every regular `.lean` source file in the submitted repository must use Lean's
-module system and contain at most **10,000 physical lines**. This includes
-Challenge, Solution, unused source files, generated certificates, contained
-projects, and local path dependencies. Ordinary comments may precede the
-`module` header; module documentation belongs after it. Blank and comment lines
-count. LF and CRLF each delimit one line; an unterminated final line counts,
-and a final newline does not add an empty line.
-
-Lake configuration files named `lakefile.lean` are exempt from the module
-header requirement, but still have the 10,000-line cap. Files below `.git` or
-`.lake` are excluded; submitted `.lean` symbolic links are rejected so a link
-cannot hide an oversized source file. Separately declared
-substantive source repositories for thin wrappers receive the same checks.
-External pinned Git dependencies are outside this per-file limit; Lean still
-checks their compatibility with the module system. The existing Challenge
-limits of **1,000 lines and 100 KiB** also apply.
-
-Porting requires more than adding `module`: make the declarations needed by
-other modules public, use `public import` where the public interface needs an
-import, and expose definitions whose bodies clients need. See
-[Lean's modules and visibility reference](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#modules-and-visibility).
-Rebuild and rerun Comparator after porting. Split oversized files into smaller
-modules or reduce generated certificates; do not hide them in excluded paths.
-
-The submission form and HTTPS intake check a bounded subset of the submitted
-repository at the exact commit and report incomplete scans explicitly. They do
-not scan separately declared substantive repositories; preparation checks those. The verifier scans the complete
-checkout before builds and confirms headers with Lean's parser before running
-submitted Lake code. Violations identify the file and require a corrected new
-commit. These rules apply to new ordinary submissions and revisions; metadata
-corrections retain their registered source and are not retroactively rejected.
-
-Run `python3 scripts/check-lean-sources.py` before `lake build`. CI repeats this
-non-executing check before installing dependencies or building. The supplied
-modules use public imports and declarations; keep this structure as you add
-files. This local check complements the full Palomar reusable workflow.
+Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer; no independent mathematical or Comparator review has yet passed. The v0.30 source was locally verified as reported by the maintainer; this extracted Challenge and metadata are new. Confirm formalizer and maintainer names in `formalization.yaml` before publication. Retain the template Apache-2.0 licence only if the maintainer agrees to release the development under it.

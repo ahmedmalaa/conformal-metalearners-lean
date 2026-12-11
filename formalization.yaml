@@ -1,125 +1,215 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Replace every TEMPLATE value before submitting.
-# Replace a placeholder list with [] only when its adjacent comment permits it;
-# lists described as required must remain nonempty.
 version: "v0.4"
-
 project:
-  name: "TEMPLATE: name of the formalization"
-  description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
-  # Required nonempty list of name strings or mappings with a nonempty name.
+  name: "Conformal meta-learners for predictive inference of individual treatment effects — selected Lean results"
+  description: "Finite-sample and asymptotic prediction coverage, causal score dominance, supporting lemmas and counterexamples in Lean 4."
   authors:
-    - "TEMPLATE: formalizer name"
-  # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
+    - "Ahmed Alaa"
   license: "Apache-2.0"
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  # For a thin wrapper, name people responsible for this submitted wrapper;
-  # submission authorization separately covers the underlying formalization.
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
-
-# Omit repository for an ordinary project: Palomar treats this submitted
-# repository as the substantive proof development. If this repository is only
-# a thin Comparator wrapper, uncomment and pin the actual formalization in this
-# exact shape:
-# repository:
-#   substantive_formalization:
-#     id: "TEMPLATE: owner/repository or https://github.com/owner/repository"
-#     revision: "TEMPLATE: full 40-character lowercase commit SHA"
-
+    - "Ahmed Alaa"
 classification:
-  # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
-  # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
-
+  arxiv: ["stat.ML", "cs.LG"]
+  msc2020: ["62G15", "62D20", "03B35"]
 sources:
-  # Sources must be nonempty. Every source needs a title and relationship; the
-  # relationship must be exactly formalizes, adapts, independently-proves,
-  # background, or other.
-  # Choose one result origin:
-  # - For a theorem first presented by this formalization, set one source to
-  #   type: original-proof and relationship: other. All additional source
-  #   relationships must be background or other.
-  # - Otherwise, omit type: original-proof and give at least one source a
-  #   formalizes, adapts, or independently-proves relationship. A new proof of
-  #   a known published result is source-based and uses independently-proves.
-  # Type, authors, contributors, id, location, note, license, and
-  # author_endorsement are optional; remove them when genuinely inapplicable.
-  # Authors are bibliographic authors. Contributors record other source roles,
-  # with one name and free-form role such as editor or problem-proposer.
-  # Type is a concise free-text
-  # description such as article, paper, book, formalization, web post, folklore,
-  # conversation, or other. The exact value original-proof is reserved for the
-  # result-origin declaration described above.
-  # Original-result example:
-  # - title: "TEMPLATE: describe the result first presented here"
-  #   type: original-proof
-  #   relationship: other
-  - title: "TEMPLATE: title of the mathematical source"
-    authors:
-      - "TEMPLATE: source author"
-    contributors:
-      - name: "TEMPLATE: source contributor"
-        role: "TEMPLATE: contributor role, for example editor or problem-proposer"
-    id: "TEMPLATE: stable identifier or versioned URL"
-    type: "TEMPLATE: concise source kind, for example article, book, or formalization"
-    location: "TEMPLATE: stable URL or bibliographic location, if available"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "TEMPLATE: explain relationship or author_endorsement: other; otherwise remove"
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
-
-related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
-
+  - title: "Conformal Meta-learners for Predictive Inference of Individual Treatment Effects"
+    authors: ["Ahmed M. Alaa", "Zaid Ahmad", "Mark van der Laan"]
+    id: "arXiv:2308.14895v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2308.14895v2"
+    relationship: "adapts"
+    license: "CC BY 4.0"
+    note: "Revised December 3, 2026. See README and SCOPE-AUDIT for precise adaptations."
+  - title: "Conformal Meta-learners for Predictive Inference of Individual Treatment Effects"
+    authors: ["Ahmed M. Alaa", "Zaid Ahmad", "Mark van der Laan"]
+    id: "NeurIPS 2023"
+    type: "paper"
+    location: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/94ab02a30b0e4a692a42ccd0b4c55399-Abstract-Conference.html"
+    relationship: "background"
+    note: "Original version for removed SOSD coverage condition."
 status:
-  scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
-  # Count the proof development, excluding Challenge.lean's deliberate sorry.
-  # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
-  # status.main_results is optional. Add it only when a short curated
-  # project-level list is useful; it need not mirror Comparator declarations.
-
+  scope: "Selected adapted principal and appendix results; see README and SCOPE-AUDIT. Not a complete proof of all statements in the paper."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "copilot"
+      models: ["ChatGPT (exact historical model versions not tracked)"]
+      framework: "Interactive ChatGPT"
+      tool_setup: "AI-generated Lean drafts and fixes, human local Lean compilation and log feedback, Mathlib tactics."
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
-
+        wall_time: "Not tracked"
+        spend_usd: "Not tracked"
+        hardware: "Human local macOS machine and hosted ChatGPT"
+      prompting_notes: "Incremental proofs, compiler-log-driven revisions and axiom audits."
+    - method: "manual"
+      models: []
+      framework: "Lean 4"
+      tool_setup: "Human execution of Lean checks and checkpoint management."
+      cost:
+        wall_time: "Not tracked"
+        spend_usd: "Not tracked"
+        hardware: "macOS"
+      prompting_notes: "n/a"
+  spend_usd: "Not tracked"
+  notes: "AI-assisted formalization, with human local mechanical testing."
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
-
+  divergences: "See README and SCOPE-AUDIT: explicit integrability hypotheses, fixed fitted functions, separate training averaging, separate causal and score-law examples, strict Lemma A3 boundary obstruction rather than full characterization, no experiments."
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
-  reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
-
+  status: "self-assessed; independent review pending"
+  reviewers: ["none"]
+  notes: "Local v0.30 audit reported success; challenge and Solution compiled successfully, while independent Comparator verification remains pending."
 alignment:
-  namespace: "TEMPLATE: project namespace"
+  namespace: "ConformalMeta"
   statements:
-    - source: "TEMPLATE: source theorem or section"
-      lean: "TEMPLATE: fully qualified Lean declaration"
-      module: "TEMPLATE: Lean module containing the declaration"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
-
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+    - source: "theorem1i_symmetricITE_of_iid_observations"
+      lean: "ConformalMeta.theorem1i_symmetricITE_of_iid_observations"
+      module: "Solution"
+      status: "adapted"
+      note: "FOSD implies nominal marginal ITE coverage for independent test and jointly independent calibration observations, with fixed fitted functions."
+    - source: "theorem1ii_symmetricITE_of_iid_observations"
+      lean: "ConformalMeta.theorem1ii_symmetricITE_of_iid_observations"
+      module: "Solution"
+      status: "adapted"
+      note: "Finite-first-moment MCX and finite strict CDF sign changes imply an existential positive level with exponential finite-sample slack. The last-crossing characterization is separately proved."
+    - source: "theorem2i_x_not_dominate"
+      lean: "ConformalMeta.theorem2i_x_not_dominate"
+      module: "Solution"
+      status: "adapted"
+      note: "Explicit randomized constant-outcome X-learner model refuting universal pseudo-score dominance in all three orders."
+    - source: "theorem2i_oracle_not_dominate"
+      lean: "ConformalMeta.theorem2i_oracle_not_dominate"
+      module: "Solution"
+      status: "adapted"
+      note: "A second such model refutes universal dominance in the other direction."
+    - source: "xFairLaw_propensity"
+      lean: "ConformalMeta.xFairLaw_propensity"
+      module: "Solution"
+      status: "adapted"
+      note: "The treatment law in those models assigns probability one half to treatment."
+    - source: "theorem2ii_raw_score_laws"
+      lean: "ConformalMeta.theorem2ii_raw_score_laws"
+      module: "Solution"
+      status: "adapted"
+      note: "Known propensity, positivity and conditional independence imply finite-utility MCX for IPW and DR score pushforwards."
+    - source: "theorem2ii_extended"
+      lean: "ConformalMeta.theorem2ii_extended"
+      module: "Solution"
+      status: "adapted"
+      note: "Extended nonnegative utility comparison for IPW and DR under the same causal assumptions."
+    - source: "theorem2ii_shifted_tail"
+      lean: "ConformalMeta.theorem2ii_shifted_tail"
+      module: "Solution"
+      status: "adapted"
+      note: "Integrated upper-tail comparison at nonnegative thresholds for IPW and DR."
+    - source: "theorem3_symmetricITE_of_iid_observations"
+      lean: "ConformalMeta.theorem3_symmetricITE_of_iid_observations"
+      module: "Solution"
+      status: "adapted"
+      note: "Eventual epsilon formulation of the asymptotic superquantile ITE coverage bound, with both first moments finite and continuous pseudo-score CDF; pairwise independent calibration and independent test vector."
+    - source: "lemmaA1_fosd"
+      lean: "ConformalMeta.lemmaA1_fosd"
+      module: "Solution"
+      status: "adapted"
+      note: "FOSD survives averaging over conditional Markov kernels."
+    - source: "lemmaA1_sosd"
+      lean: "ConformalMeta.lemmaA1_sosd"
+      module: "Solution"
+      status: "adapted"
+      note: "Finite increasing-concave utility order survives kernel averaging."
+    - source: "lemmaA1_mcx"
+      lean: "ConformalMeta.lemmaA1_mcx"
+      module: "Solution"
+      status: "adapted"
+      note: "Finite increasing-convex utility order survives kernel averaging."
+    - source: "lemmaA2_finite"
+      lean: "ConformalMeta.lemmaA2_finite"
+      module: "Solution"
+      status: "adapted"
+      note: "Bernoulli mixture absolute-score comparison for finite utilities."
+    - source: "lemmaA2_extended"
+      lean: "ConformalMeta.lemmaA2_extended"
+      module: "Solution"
+      status: "adapted"
+      note: "The same comparison with extended shifted utility expectations."
+    - source: "cdf_last_crossing_of_mcx"
+      lean: "ConformalMeta.cdf_last_crossing_of_mcx"
+      module: "Solution"
+      status: "adapted"
+      note: "Finite-moment MCX with finite strict sign changes yields global CDF order or a finite last crossing with pseudo CDF below one."
+    - source: "signed_score_sosd_of_mix"
+      lean: "ConformalMeta.signed_score_sosd_of_mix"
+      module: "Solution"
+      status: "adapted"
+      note: "Signed-score increasing-concave comparison under a propensity-weighted branch identity."
+    - source: "quantileScore_mcx_of_mix"
+      lean: "ConformalMeta.quantileScore_mcx_of_mix"
+      module: "Solution"
+      status: "adapted"
+      note: "Quantile-score increasing-convex comparison under the analogous mixture identity."
+    - source: "quantileScore_le_iff"
+      lean: "ConformalMeta.quantileScore_le_iff"
+      module: "Solution"
+      status: "adapted"
+      note: "A finite quantile score bound is equivalent to membership in the expanded interval."
+    - source: "a5_dr_branch_scores"
+      lean: "ConformalMeta.a5_dr_branch_scores"
+      module: "Solution"
+      status: "adapted"
+      note: "Algebraic DR and oracle scores for the exact-fit example."
+    - source: "a5_exact_last_crossing"
+      lean: "ConformalMeta.a5_exact_last_crossing"
+      module: "Solution"
+      status: "adapted"
+      note: "Exact last CDF crossing for the specified atomic laws."
+    - source: "a5_asymptotic_undercoverage"
+      lean: "ConformalMeta.a5_asymptotic_undercoverage"
+      module: "Solution"
+      status: "adapted"
+      note: "For p/2 < alpha < p, integrated conditional coverage converges to 1-p, below nominal, for IID pseudo scores with the specified law."
+    - source: "a5_arbitrarily_small_alphaStar"
+      lean: "ConformalMeta.a5_arbitrarily_small_alphaStar"
+      module: "Solution"
+      status: "adapted"
+      note: "The candidate threshold p/2 can be arbitrarily small."
+    - source: "a5_nominal_gap"
+      lean: "ConformalMeta.a5_nominal_gap"
+      module: "Solution"
+      status: "adapted"
+      note: "Each alpha in (0,1/3) admits a parameter with strict nominal coverage shortfall."
+    - source: "original_sosd_x_countermodel"
+      lean: "ConformalMeta.original_sosd_x_countermodel"
+      module: "Solution"
+      status: "adapted"
+      note: "The randomized X example meets the removed increasing-concave comparison."
+    - source: "original_sosd_no_uniform_alphaStar"
+      lean: "ConformalMeta.original_sosd_no_uniform_alphaStar"
+      module: "Solution"
+      status: "adapted"
+      note: "There is no uniform positive level with nominal coverage for all positive calibration sizes in that example."
+    - source: "lemmaA3_mcx_equal_law_obstruction"
+      lean: "ConformalMeta.lemmaA3_mcx_equal_law_obstruction"
+      module: "Solution"
+      status: "adapted"
+      note: "Equal point masses satisfy MCX but cannot start a sequence with strict negative-to-positive CDF crossings at every step; not a proof of a corrected characterization."
+    - source: "trainingCoverage_lower_bound"
+      lean: "ConformalMeta.trainingCoverage_lower_bound"
+      module: "Solution"
+      status: "adapted"
+      note: "A conditional lower bound averaged over an independent training law gives a marginal lower bound for measurable events."
+    - source: "trainingCoverage_asymptotic_lower_bound"
+      lean: "ConformalMeta.trainingCoverage_asymptotic_lower_bound"
+      module: "Solution"
+      status: "adapted"
+      note: "Almost-everywhere eventual conditional lower bounds yield the analogous integrated asymptotic bound."
+    - source: "ipw_score_observed"
+      lean: "ConformalMeta.ipw_score_observed"
+      module: "Solution"
+      status: "adapted"
+      note: "IPW absolute residual is a function of treatment and factual outcome."
+    - source: "dr_score_observed"
+      lean: "ConformalMeta.dr_score_observed"
+      module: "Solution"
+      status: "adapted"
+      note: "DR absolute residual is likewise observable given fitted quantities."
+acknowledgements: "Lean, Mathlib, PalomarTemplate, and OpenAI ChatGPT."
