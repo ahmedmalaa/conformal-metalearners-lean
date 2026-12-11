@@ -1,8 +1,8 @@
-# Conformal meta-learners — Lean 4
+# Lean 4 formalization of "Conformal Meta-learners for Predictive Inference of Individual Treatment Effects" (NeurIPS 2023)
 
 Review-revision candidate v0.32. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
 
-Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
+Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), published at NeurIPS 2023 and revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
 
 ## Advertised statements
 
@@ -58,7 +58,7 @@ Local v0.32 verification on 11 December 2026: both modules exited successfully, 
 
 ## Provenance and review
 
-Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer.
+Proof development was AI-assisted in ChatGPT, including GPT 5.5, with repeated local Lean compilation by the human maintainer.
 
 Historical verification baseline (v0.31, submitted commit `43020cd5eae98a870f1904dd9513fb7bdfdd6954`): both Challenge and Solution compiled locally; the Solution produced 183 axiom reports, with no `sorryAx` dependencies. GitHub CI Comparator and Palomar mechanical verification passed. The Palomar automated editorial review dated 2026-12-11T08:05:17Z requested changes; registration was not offered. The v0.32 revision addresses those findings. On 11 December 2026, both Challenge and Solution compiled locally (exit codes 0); all 184 Solution axiom reports listed only propext, Classical.choice and Quot.sound, with no sorryAx. Independent Comparator verification and renewed Palomar editorial review remain pending. No acceptance of the revised snapshot is claimed. The earlier fixed-size helper theorems remain in Solution as weaker auxiliary results; the advertised Theorem 1(ii) statement is now uniform in calibration size, with the threshold formula included in its conclusion.
 
