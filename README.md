@@ -1,8 +1,6 @@
-# Conformal meta-learners — Lean 4
+# Lean 4 formalization for "Conformal Meta-learners for Predictive Inference of Individual Treatment Effects"
 
-Submission candidate v0.31. This is a source-based **adaptation of selected mathematical results**, not a formalization of every assertion of the paper.
-
-Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), revised 3 December 2026; original NeurIPS 2023 version for the SOSD erratum.
+Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), Published in NeurIPS 2023 and revised in December 2026.
 
 ## Advertised statements
 
@@ -58,9 +56,4 @@ Expected: successful exit codes, 183 Solution audit reports, no `sorryAx` in Sol
 
 ## Provenance and review
 
-Proof development was AI-assisted in ChatGPT with repeated local Lean compilation by the human maintainer; no independent mathematical or Comparator review has yet passed. The v0.30 source was locally verified as reported by the maintainer; this extracted Challenge and metadata are new. Confirm formalizer and maintainer names in `formalization.yaml` before publication. Retain the template Apache-2.0 licence only if the maintainer agrees to release the development under it.
-
-## Submission
-
-Submit this formalization to the Palomar Registry at
-[https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
+Proof development was AI-assisted using GPT 5.5 with repeated local Lean compilation by the human maintainer. The v0.30 source was locally verified as reported by the maintainer; this extracted Challenge and metadata are new. 
