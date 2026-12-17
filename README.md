@@ -4,6 +4,8 @@ Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners f
 
 [![Palomar](https://img.shields.io/badge/Palomar-Lean%20Verified-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028&version=1)
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-13-000028.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028)
+
 ## Advertised statements
 
 The independently stated Challenge contains 30 theorem declarations and 37 definitions selected from the verified development. The following statements are compared by `comparator.json`:
