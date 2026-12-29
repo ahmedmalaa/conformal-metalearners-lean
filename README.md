@@ -2,9 +2,7 @@
 
 Source: Ahmed M. Alaa, Zaid Ahmad, Mark van der Laan, [Conformal Meta-learners for Predictive Inference of Individual Treatment Effects](https://arxiv.org/abs/2308.14895v2), published at NeurIPS 2023 and revised in December 2026.
 
-[![Palomar](https://img.shields.io/badge/Palomar-Lean%20Verified-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028&version=1)
-
-[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-13-000028.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028)
+[![Palomar](https://img.shields.io/badge/Palomar-Lean%20Verified-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028&version=1) [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-13-000028.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028)
 
 ## Advertised statements
 
